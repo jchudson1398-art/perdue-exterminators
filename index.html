@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Perdue Exterminators homepage</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F7F2E8}
+a{color:#5A1A20}a:hover{color:#B3262F}
+h1,h2,h3{font-family:'Zilla Slab',Georgia,serif;margin:0}
+p{margin:0}
+.hero-bg{background:#4E161C url(/img/9432755f1d4eae4022b730c9c09e9291.jpg) center bottom/cover no-repeat}
+.photo-cap{position:absolute;left:0;right:0;bottom:0;padding:70px 0 22px;background:linear-gradient(0deg,rgba(62,16,21,.9),rgba(62,16,21,0))}
+.bug{position:absolute;left:0;top:0;width:110px;height:106px;z-index:1;cursor:pointer;background:none;border:0;padding:0;transition:transform .2s linear,clip-path .2s linear;will-change:transform}
+.bug-in{position:relative;width:100%;height:100%;animation:bugpop .7s 1s cubic-bezier(.3,1.6,.5,1) both}
+.bug img{display:block;width:100%;height:100%;object-fit:contain;transition:transform .14s linear;filter:drop-shadow(0 6px 6px rgba(30,8,11,.35))}
+.bug-no{position:absolute;left:-16px;top:-18px;width:144px;height:144px;opacity:0;transform:scale(.4);transition:opacity .2s,transform .2s cubic-bezier(.3,1.6,.5,1);pointer-events:none}
+.bug:hover .bug-no{opacity:1;transform:scale(1)}
+.bug-top{position:absolute;left:0;top:0;width:100%;height:100%;opacity:0;filter:drop-shadow(0 5px 5px rgba(30,8,11,.4));transition:opacity .15s,transform .2s linear}
+.bug.walk .bug-top{opacity:1}.bug.walk .bug-front{opacity:0}
+.la,.lb{transform-box:view-box}
+.bug.step .la{animation:lg .3s linear infinite alternate}.bug.step .lb{animation:lg .3s linear infinite alternate-reverse}
+@keyframes lg{from{transform:rotate(-17deg)}to{transform:rotate(17deg)}}
+@keyframes modalin{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+@keyframes bugpop{from{transform:scale(0) translateY(80px)}to{transform:none}}
+@media(max-width:820px){.bug{width:72px;height:70px}.bug-no{left:-12px;top:-12px;width:96px;height:96px}}
+</style>
+</head>
+<body>
+<div id="dc-root"></div>
+<template id="dc-tpl"><div style="font-family: Inter, system-ui, sans-serif; color: #22261F; background: #F7F2E8; min-height: 100vh; position: relative; overflow-x: clip">
+
+<div style="background: #5A1A20; color: #EDE6D6; font-size: 14px">
+<div style="max-width: 1200px; margin: 0 auto; padding: 10px 24px; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between">
+<span>4323 Old Cave Spring Road, Roanoke, VA 24018</span>
+<span>Serving Roanoke, Salem, Vinton &amp; the Roanoke Valley since 1969</span>
+</div>
+</div>
+
+<header style="background: #FFFDF8; border-bottom: 1px solid #E4DACB">
+<div style="max-width: 1200px; margin: 0 auto; padding: 16px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px">
+<a href="#" style="display: flex; align-items: center"><img src="/img/7226d8d1c59b6b139dc94bca9755ae1a.png" alt="Perdue Exterminators – Termite &amp; Pest Control" style="height: 84px; width: auto; display: block"></a>
+<nav style="display: flex; flex-wrap: wrap; gap: 8px 24px; font-weight: 600; font-size: 15px; flex: 1 1 auto">
+<a href="/services" style="text-decoration: none">Services &amp; pricing</a>
+<a href="#pests" style="text-decoration: none">Pest ID Guide</a>
+<a href="#seasons" style="text-decoration: none">Seasonal Calendar</a>
+<a href="#story" style="text-decoration: none">Our Story</a>
+<a href="#reviews" style="text-decoration: none">Reviews</a>
+</nav>
+<a href="tel:5409898188" style="background: {{accent}}; color: {{accentText}}; border: 2px solid #5A1A20; text-decoration: none; font-weight: 700; padding: 14px 22px; border-radius: 8px; font-size: 16px">Call (540) 989-8188</a>
+</div>
+</header>
+
+<section class="hero-bg" style="color: #F7F2E8; position: relative; overflow: hidden; border-top: 4px solid #FFD200">
+<div style="position: relative; max-width: 1200px; margin: 0 auto; padding: 44px 24px 52px; min-height: 560px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
+<div style="flex: 1 1 500px; min-width: 0; display: flex; flex-direction: column; gap: 26px">
+<div style="min-height: 450px; display: flex; flex-direction: column; justify-content: center">
+<sc-if value="{{ s0 }}" hint-placeholder-val="{{ true }}"><div style="display: flex; flex-direction: column; gap: 22px">
+<span style="display: inline-block; align-self: flex-start; border: 1px solid #C9A86A; color: #E9D3A3; padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase">Hometown pest control · Est. 1969</span>
+<h1 style="font-size: 48px; line-height: 1.05; font-weight: 700">Roanoke's hometown exterminators. Family run for over 55 years.</h1>
+<p style="font-size: 19px; line-height: 1.55; color: #EADFD0">Large enough to serve you, small enough to know you. Termites, ants, bed bugs, rodents and more, handled by local technicians who live here too.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<a href="#estimate" style="background: {{accent}}; color: {{accentText}}; border: 2px solid #5A1A20; text-decoration: none; font-weight: 700; padding: 16px 26px; border-radius: 8px">Get a free estimate</a>
+<a href="#pests" style="background: transparent; color: #F7F2E8; border: 2px solid #F7F2E8; text-decoration: none; font-weight: 700; padding: 14px 24px; border-radius: 8px">Identify your pest</a>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px 24px; font-size: 15px; color: #FFD200; font-weight: 600">
+<span>★ 4.8 on Angi</span><span>No annual contracts</span><span>Free estimates</span><span>Termite warranties</span>
+</div>
+</div></sc-if>
+<sc-if value="{{ s1 }}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: 22px">
+<span style="display: inline-block; align-self: flex-start; border: 1px solid #C9A86A; color: #E9D3A3; padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase">Rated by your neighbors</span>
+<h2 style="font-size: 48px; line-height: 1.05; font-weight: 700">Trusted across the Roanoke Valley.</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 18px">
+<div style="flex: 1 1 300px; background: #FFFDF8; color: #22261F; border-radius: 14px; border-top: 4px solid #FFD200; padding: 26px; display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #5E5A4F">Google</span>
+<div style="display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 14px"><span style="font-family: 'Zilla Slab', Georgia, serif; font-size: 52px; font-weight: 700; line-height: 1; color: #5A1A20"><span style="color: #D9A431">★</span> 4.4</span><span style="font-size: 16px; color: #5E5A4F">out of 5 · 36 reviews</span></div>
+<p style="font-family: 'Zilla Slab', Georgia, serif; font-size: 21px; line-height: 1.4; color: #5A1A20">"He is very trustworthy and dependable."</p>
+<span style="font-size: 14px; color: #5E5A4F">Sherry Y., Google review</span>
+</div><div style="flex: 1 1 300px; background: #FFFDF8; color: #22261F; border-radius: 14px; border-top: 4px solid #FFD200; padding: 26px; display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #5E5A4F">Angi</span>
+<div style="display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 14px"><span style="font-family: 'Zilla Slab', Georgia, serif; font-size: 52px; font-weight: 700; line-height: 1; color: #5A1A20"><span style="color: #D9A431">★</span> 4.8</span><span style="font-size: 16px; color: #5E5A4F">out of 5 · 18 reviews</span></div>
+<p style="font-family: 'Zilla Slab', Georgia, serif; font-size: 21px; line-height: 1.4; color: #5A1A20">"Perdue is now on speed dial!"</p>
+<span style="font-size: 14px; color: #5E5A4F">Angi customer review</span>
+</div>
+</div>
+<a href="#reviews" style="align-self: flex-start; background: {{accent}}; color: {{accentText}}; border: 2px solid #5A1A20; text-decoration: none; font-weight: 700; padding: 16px 26px; border-radius: 8px">Read our reviews</a>
+</div></sc-if>
+<sc-if value="{{ s2 }}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: 22px">
+<span style="display: inline-block; align-self: flex-start; border: 1px solid #C9A86A; color: #E9D3A3; padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase">Family owned and operated</span>
+<h2 style="font-size: 48px; line-height: 1.05; font-weight: 700">Meet the Perdue Exterminators family.</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: center">
+<div style="flex: 0 0 240px; height: 160px; border: 2px dashed #E9D3A3; border-radius: 12px; display: flex; align-items: center; justify-content: center; text-align: center; color: #E9D3A3; font-weight: 600; font-size: 14px">Team photo goes here</div>
+<p style="font-size: 19px; line-height: 1.55; color: #EADFD0; flex: 1 1 200px">The people who answer the phone are the people who show up at your door. [ADD NAMES]</p>
+</div>
+<a href="#story" style="align-self: flex-start; background: {{accent}}; color: {{accentText}}; border: 2px solid #5A1A20; text-decoration: none; font-weight: 700; padding: 16px 26px; border-radius: 8px">Read our story</a>
+</div></sc-if>
+</div>
+<div style="display: flex; align-items: center; gap: 10px">
+<button type="button" onClick="{{ prev }}" aria-label="Previous slide" style="width: 44px; height: 44px; border-radius: 50%; border: 2px solid #F7F2E8; background: transparent; color: #F7F2E8; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
+<sc-for list="{{ dots }}" as="d" hint-placeholder-count="3">
+<button type="button" onClick="{{ d.go }}" aria-label="{{ d.label }}" style="width: 44px; height: 44px; border: 0; background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0"><span style="width: {{ d.w }}; height: 12px; border-radius: 999px; background: {{ d.bg }}; display: block"></span></button>
+</sc-for>
+<button type="button" onClick="{{ next }}" aria-label="Next slide" style="width: 44px; height: 44px; border-radius: 50%; border: 2px solid #F7F2E8; background: transparent; color: #F7F2E8; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></button>
+</div>
+</div>
+<form id="estimate" style="flex: 1 1 340px; min-width: 0; background: #FFFDF8; color: #22261F; border-radius: 14px; border-top: 4px solid #FFD200; box-shadow: 0 14px 34px rgba(30,8,11,0.35); padding: 28px; display: {{formDisplay}}; flex-direction: column; gap: 14px">
+<h2 style="font-size: 24px; color: #5A1A20; ">Request a free estimate</h2>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Name<input type="text" style="padding: 12px; border: 1px solid #CFC4B2; border-radius: 6px; font-size: 15px"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Phone<input type="tel" style="padding: 12px; border: 1px solid #CFC4B2; border-radius: 6px; font-size: 15px"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">What's bugging you?<select style="padding: 12px; border: 1px solid #CFC4B2; border-radius: 6px; font-size: 15px; background: #FFFFFF"><option>Termites</option><option>Ants</option><option>Bed bugs</option><option>Mice or rats</option><option>Stink bugs</option><option>Something else</option></select></label>
+<button type="button" style="background: {{accent}}; color: {{accentText}}; border: 2px solid #5A1A20; border-radius: 8px; padding: 13px 22px; font-size: 16px; font-weight: 700; cursor: pointer">Send my request</button>
+</form>
+</div>
+</section>
+
+<section style="position: relative; background: #3E1015; border-bottom: 4px solid #FFD200">
+<img id="truckphoto" src="/img/44c3b0845f232f7c3999285a0411eeee.jpg" alt="A Perdue Exterminators truck parked in front of a brick home with fall trees and the Blue Ridge mountains behind" style="display: block; width: 100%; height: 520px; object-fit: cover; object-position: center 62%">
+<div class="photo-cap">
+<p style="max-width: 1200px; margin: 0 auto; padding: 0 24px; font-family: 'Zilla Slab', Georgia, serif; font-size: 26px; color: #FFFDF8">Your neighbors in the Roanoke Valley since 1969.</p>
+</div>
+</section>
+
+<section style="background: #FFFDF8; border-bottom: 1px solid #E4DACB">
+<div style="max-width: 1000px; margin: 0 auto; padding: 64px 24px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 18px">
+<span style="color: #9C2530; font-weight: 700; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase">Fair prices, the hometown way</span>
+<h2 style="font-size: 42px; line-height: 1.12; color: #5A1A20">Honest pricing Roanoke families have trusted since 1969.</h2>
+<p style="font-size: 18px; line-height: 1.6; color: #4A473F; max-width: 720px">No sales pitch and no surprise fees. You get a free estimate up front, a fair price, and work we stand behind. That's how a family business lasts more than 55 years.</p>
+<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; padding-top: 6px">
+<span style="border: 2px solid #5A1A20; color: #5A1A20; border-radius: 999px; padding: 10px 20px; font-weight: 700; font-size: 15px">Free estimates</span>
+<span style="border: 2px solid #5A1A20; color: #5A1A20; border-radius: 999px; padding: 10px 20px; font-weight: 700; font-size: 15px">No annual contracts</span>
+<span style="border: 2px solid #5A1A20; color: #5A1A20; border-radius: 999px; padding: 10px 20px; font-weight: 700; font-size: 15px">Warranties on our work</span>
+</div>
+</div>
+</section>
+
+<section id="pests" style="max-width: 1200px; margin: 0 auto; padding: 80px 24px 40px; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 10px; max-width: 720px">
+<span style="color: #9C2530; font-weight: 700; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase">Roanoke Pest ID Guide</span>
+<h2 style="font-size: 42px; color: #5A1A20">What's bugging you?</h2>
+<p style="font-size: 17px; line-height: 1.6; color: #4A473F">The pests we see most in Roanoke Valley homes. Here is what each one can cost you if it goes untreated.</p>
+</div>
+<div id="pestgrid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px">
+<sc-for list="{{pests}}" as="p" hint-placeholder-count="8">
+<a href="{{p.href}}" style="position: relative; z-index: 2; background: #FFFDF8; border: 1px solid #E4DACB; border-radius: 12px; padding: 22px; display: flex; flex-direction: column; gap: 12px; text-decoration: none; color: #22261F">
+<img src="{{p.img}}" alt="{{p.alt}}" style="display: block; width: 100%; height: 190px; object-fit: contain; border-radius: 8px; background: #FDFBF6">
+<span style="align-self: flex-start; font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 999px; background: {{p.tagBg}}; color: {{p.tagFg}}">{{p.tag}}</span>
+<h3 style="font-size: 22px; color: #5A1A20">{{p.name}}</h3>
+<p style="font-size: 15px; line-height: 1.5; color: #4A473F">{{p.sign}}</p>
+<span style="font-size: 14px; font-weight: 700; color: #2E2A27">See the risks and the fix →</span>
+</a>
+</sc-for>
+<a id="browse" href="#pests" style="position: relative; z-index: 2; background: #5A1A20; border: 1px solid #5A1A20; border-radius: 12px; padding: 24px 28px; grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 32px; text-decoration: none; color: #FFFDF8">
+<h3 style="font-size: 24px; color: #FFFDF8">Don't see your pest?</h3>
+<p style="font-size: 15px; line-height: 1.5; color: #EADFD0">Browse our full guide to the pests found in Virginia homes and yards.</p>
+<span style="font-size: 15px; font-weight: 700; color: #FFD200">Browse all pests →</span>
+</a>
+</div>
+</section>
+
+<section style="max-width: 1200px; margin: 0 auto; padding: 20px 24px 60px">
+<h2 style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Flying ant or termite swarmer?</h2>
+<img src="/img/76d00a3380d85e4267bd2c1655d7a166.jpg" alt="Look-alike check: flying ant or termite swarmer? A termite swarmer has straight antennae, a thick waist with no pinch, and two pairs of wings of equal length. A flying ant has bent, elbowed antennae, a pinched narrow waist, and front wings longer than the back wings." style="display: block; width: 100%; height: auto; border-radius: 14px">
+</section>
+
+<section id="seasons" style="background: #F1E4DC">
+<div style="max-width: 1200px; margin: 0 auto; padding: 72px 24px; display: flex; flex-direction: column; gap: 26px">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<span style="color: #9C2530; font-weight: 700; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase">Roanoke pest calendar</span>
+<h2 style="font-size: 40px; color: #5A1A20">What's active in the valley, month by month</h2>
+<p style="font-size: 17px; line-height: 1.6; color: #4A473F">When each pest is most active around the Roanoke Valley. This month is outlined in gold.</p>
+</div>
+<div style="background: #FFFDF8; border-radius: 14px; padding: 24px; overflow-x: auto">
+<div style="min-width: 780px; display: flex; flex-direction: column; gap: 6px">
+<div style="display: grid; grid-template-columns: 190px repeat(12, minmax(0, 1fr)); gap: 4px; align-items: center">
+<span style="font-size: 13px; font-weight: 700; color: #5E5A4F">The full year</span>
+<sc-for list="{{months}}" as="m" hint-placeholder-count="12">
+<span style="text-align: center; font-size: 13px; font-weight: 700; padding: 6px 0; border-radius: 6px; color: #22261F; background: {{m.headBg}}">{{m.short}}</span>
+</sc-for>
+</div>
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="11">
+<div style="display: grid; grid-template-columns: 190px repeat(12, minmax(0, 1fr)); gap: 4px; align-items: center">
+<div style="display: flex; align-items: center; gap: 8px; min-height: 40px">
+<sc-if value="{{r.hasImg}}" hint-placeholder-val="{{true}}"><img src="{{r.img}}" alt="" style="width: 36px; height: 36px; object-fit: contain; border-radius: 6px; background: #FDFBF6"></sc-if>
+<span style="font-size: 15px; font-weight: 600; color: #22261F">{{r.name}}</span>
+</div>
+<sc-for list="{{r.cells}}" as="c" hint-placeholder-count="12">
+<div title="{{c.label}}" style="height: 30px; border-radius: 6px; background: {{c.bg}}; box-shadow: {{c.ring}}"></div>
+</sc-for>
+</div>
+</sc-for>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 22px; padding-top: 12px; font-size: 14px; color: #4A473F">
+<span style="display: flex; align-items: center; gap: 8px"><span style="width: 22px; height: 14px; border-radius: 4px; background: #EDE4D8; display: inline-block"></span>Quiet</span>
+<span style="display: flex; align-items: center; gap: 8px"><span style="width: 22px; height: 14px; border-radius: 4px; background: #CF9499; display: inline-block"></span>Active</span>
+<span style="display: flex; align-items: center; gap: 8px"><span style="width: 22px; height: 14px; border-radius: 4px; background: #7A1F2A; display: inline-block"></span>Peak</span>
+<span>Typical activity for the Roanoke Valley. Timing shifts with the weather.</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="story" style="max-width: 1200px; margin: 0 auto; padding: 80px 24px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
+<div style="flex: 1 1 420px; min-width: 0; aspect-ratio: 4 / 3; background: #E4DACB; border-radius: 14px; display: flex; align-items: center; justify-content: center; text-align: center; color: #5E5A4F; font-weight: 600; padding: 24px; box-sizing: border-box">Photo: the family and the Perdue truck in front of the Old Cave Spring Road office</div>
+<div style="flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<span style="color: #9C2530; font-weight: 700; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase">Our story</span>
+<h2 style="font-size: 42px; line-height: 1.1; color: #5A1A20">New family. Same name. Same promise.</h2>
+<p style="font-size: 17px; line-height: 1.65; color: #4A473F">S.G. Perdue started Perdue Exterminators in 1969, working out of his house and the trunk of his car. When [OWNER NAME] took over the business in [YEAR], he kept the Perdue name to honor the man who built it, and the way he treated every customer like a neighbor.</p>
+<div style="display: flex; flex-direction: column; gap: 14px; border-left: 3px solid #C9A86A; padding-left: 20px">
+<p style="font-size: 16px"><strong style="color: #5A1A20">1969</strong> · S.G. Perdue founds the company in Roanoke</p>
+<p style="font-size: 16px"><strong style="color: #5A1A20">[YEAR]</strong> · [OWNER NAME] and family take the reins</p>
+<p style="font-size: 16px"><strong style="color: #5A1A20">Today</strong> · Still local, still on Old Cave Spring Road</p>
+</div>
+</div>
+</section>
+
+<section id="reviews" style="background: #5A1A20; color: #F7F2E8">
+<div style="max-width: 1200px; margin: 0 auto; padding: 72px 24px; display: flex; flex-direction: column; gap: 28px; align-items: center; text-align: center">
+<h2 style="font-size: 40px">What your Roanoke neighbors say</h2>
+<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 36px; font-size: 18px; font-weight: 600">
+<span><span style="color: #FFD200">★ 4.4</span> on Google · 36 reviews</span>
+<span><span style="color: #FFD200">★ 4.8</span> on Angi · 18 reviews</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 18px; width: 100%">
+<div style="flex: 1 1 280px; background: #FFFDF8; color: #22261F; border-radius: 14px; padding: 26px; display: flex; flex-direction: column; gap: 14px; text-align: left">
+<span style="color: #D9A431; font-size: 20px; letter-spacing: 3px" role="img" aria-label="5 stars">★★★★★</span>
+<p style="font-family: 'Zilla Slab', Georgia, serif; font-size: 22px; line-height: 1.4; color: #5A1A20">"He is very trustworthy and dependable."</p>
+<p style="font-size: 14px; color: #5E5A4F; margin-top: auto"><strong style="color: #22261F">Sherry Y.</strong> · Google review</p>
+</div><div style="flex: 1 1 280px; background: #FFFDF8; color: #22261F; border-radius: 14px; padding: 26px; display: flex; flex-direction: column; gap: 14px; text-align: left">
+<span style="color: #D9A431; font-size: 20px; letter-spacing: 3px" role="img" aria-label="5 stars">★★★★★</span>
+<p style="font-family: 'Zilla Slab', Georgia, serif; font-size: 22px; line-height: 1.4; color: #5A1A20">"It was a pleasure having Traece in our home."</p>
+<p style="font-size: 14px; color: #5E5A4F; margin-top: auto"><strong style="color: #22261F">Lloyd P.</strong> · Google review</p>
+</div><div style="flex: 1 1 280px; background: #FFFDF8; color: #22261F; border-radius: 14px; padding: 26px; display: flex; flex-direction: column; gap: 14px; text-align: left">
+<span style="color: #D9A431; font-size: 20px; letter-spacing: 3px" role="img" aria-label="5 stars">★★★★★</span>
+<p style="font-family: 'Zilla Slab', Georgia, serif; font-size: 22px; line-height: 1.4; color: #5A1A20">"Perdue is now on speed dial!"</p>
+<p style="font-size: 14px; color: #5E5A4F; margin-top: auto"><strong style="color: #22261F">Angi customer</strong> · Angi review</p>
+</div>
+</div>
+<a href="#reviews" style="color: #FFD200; font-weight: 700">Read all our Google reviews</a>
+</div>
+</section>
+
+<footer style="background: #3E1015; color: #D9D2C1; font-size: 15px">
+<div style="max-width: 1200px; margin: 0 auto; padding: 48px 24px; display: flex; flex-wrap: wrap; gap: 32px; justify-content: space-between">
+<div style="display: flex; flex-direction: column; gap: 8px"><strong style="color: #FFFFFF; font-size: 18px">Perdue Exterminators</strong><span>4323 Old Cave Spring Road</span><span>Roanoke, VA 24018</span><a href="tel:5409898188" style="color: #E9D3A3">(540) 989-8188</a></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><strong style="color: #FFFFFF">Service area</strong><span>Roanoke · Salem · Vinton</span><span>Cave Spring · [MORE TOWNS]</span></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><strong style="color: #FFFFFF">Hours</strong><span>[CONFIRM HOURS]</span></div>
+</div>
+</footer>
+<button type="button" class="bug" ref="{{ setBug }}" onClick="{{ openModal }}" aria-label="Schedule your service">
+<div class="bug-in">
+<img class="bug-front" src="/img/91d085d8510656528afe845760d6363e.png" alt="">
+<svg class="bug-top" viewBox="0 0 120 120" aria-hidden="true">
+<defs>
+<radialGradient id="bgHead" cx="42%" cy="38%" r="75%"><stop offset="0" stop-color="#E08A7E"></stop><stop offset="0.55" stop-color="#CC6C62"></stop><stop offset="1" stop-color="#9A4640"></stop></radialGradient>
+<radialGradient id="bgBack" cx="45%" cy="35%" r="80%"><stop offset="0" stop-color="#8A3A3A"></stop><stop offset="0.6" stop-color="#6E2A2C"></stop><stop offset="1" stop-color="#431517"></stop></radialGradient>
+<radialGradient id="bgBelly" cx="50%" cy="30%" r="80%"><stop offset="0" stop-color="#C8685E"></stop><stop offset="1" stop-color="#9C4A44"></stop></radialGradient>
+</defs>
+<path class="la" style="transform-origin: 36px 50px" d="M36 50 L10 34 M10 34 l-6.0 -3.7 M10 34 l-1.6 -6.9 M10 34 l-6.9 1.6" fill="none" stroke="#7A4A52" stroke-width="4.5" stroke-linecap="round"></path><path class="lb" style="transform-origin: 32px 70px" d="M32 70 L4 72 M4 72 l-7.0 0.5 M4 72 l-5.3 -4.6 M4 72 l-4.6 5.3" fill="none" stroke="#7A4A52" stroke-width="4.5" stroke-linecap="round"></path><path class="la" style="transform-origin: 40px 90px" d="M40 90 L18 110 M18 110 l-5.2 4.7 M18 110 l-7.1 -0.3 M18 110 l-0.3 7.1" fill="none" stroke="#7A4A52" stroke-width="4.5" stroke-linecap="round"></path><path class="lb" style="transform-origin: 84px 50px" d="M84 50 L110 34 M110 34 l6.0 -3.7 M110 34 l6.9 1.6 M110 34 l1.6 -6.9" fill="none" stroke="#7A4A52" stroke-width="4.5" stroke-linecap="round"></path><path class="la" style="transform-origin: 88px 70px" d="M88 70 L116 72 M116 72 l7.0 0.5 M116 72 l4.6 5.3 M116 72 l5.3 -4.6" fill="none" stroke="#7A4A52" stroke-width="4.5" stroke-linecap="round"></path><path class="lb" style="transform-origin: 80px 90px" d="M80 90 L102 110 M102 110 l5.2 4.7 M102 110 l0.3 7.1 M102 110 l7.1 -0.3" fill="none" stroke="#7A4A52" stroke-width="4.5" stroke-linecap="round"></path>
+<ellipse cx="60" cy="84" rx="29" ry="27" fill="url(#bgBack)"></ellipse>
+<path d="M60 62 V110" stroke="#431517" stroke-width="1.6" opacity="0.7"></path>
+<ellipse cx="50" cy="78" rx="9" ry="13" fill="#B25A56" opacity="0.35"></ellipse>
+<ellipse cx="60" cy="68" rx="30" ry="15" fill="url(#bgBelly)"></ellipse>
+<path d="M33 66 Q60 76 87 66 M36 73 Q60 82 84 73" fill="none" stroke="#7E3632" stroke-width="2"></path>
+<path d="M47 24 Q42 9 36 3 M73 24 Q78 9 84 3" fill="none" stroke="#B55A52" stroke-width="4.5" stroke-linecap="round"></path>
+<path d="M18 50 C18 30 38 22 60 22 C82 22 102 30 102 50 C102 66 84 74 60 74 C36 74 18 66 18 50 Z" fill="url(#bgHead)"></path>
+<ellipse cx="46" cy="60" rx="20" ry="8" fill="#EFA89C" opacity="0.45"></ellipse>
+<circle cx="41" cy="33" r="14" fill="#5A2622"></circle><circle cx="79" cy="33" r="14" fill="#5A2622"></circle>
+<circle cx="41" cy="31" r="9.5" fill="#FFFFFF"></circle><circle cx="79" cy="31" r="9.5" fill="#FFFFFF"></circle>
+<circle cx="41" cy="28" r="5" fill="#2E86C1"></circle><circle cx="79" cy="28" r="5" fill="#2E86C1"></circle>
+<circle cx="41" cy="27.5" r="2.4" fill="#10202C"></circle><circle cx="79" cy="27.5" r="2.4" fill="#10202C"></circle>
+<circle cx="39.4" cy="26" r="1.1" fill="#FFFFFF"></circle><circle cx="77.4" cy="26" r="1.1" fill="#FFFFFF"></circle>
+</svg>
+<svg class="bug-no" viewBox="0 0 200 200" aria-hidden="true">
+<circle cx="100" cy="100" r="88" fill="none" stroke="#C8102E" stroke-width="18"></circle>
+<g transform="rotate(38 100 100)">
+<rect x="10" y="84" width="180" height="32" fill="#C8102E"></rect>
+<text x="100" y="106" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#FFFFFF" letter-spacing="0.3">PERDUE EXTERMINATORS</text>
+</g>
+</svg>
+</div>
+</button>
+<sc-if value="{{ modal }}" hint-placeholder-val="{{ false }}">
+<div style="position: fixed; left: 0; top: 0; width: 100%; height: 100vh; z-index: 100; background: rgba(30,8,11,0.66); display: flex; align-items: flex-start; justify-content: center; padding: 20px; box-sizing: border-box; overflow-y: auto">
+<div role="dialog" aria-modal="true" aria-label="Schedule your service" style="position: relative; width: 100%; max-width: 620px; margin: auto; background: #FFFDF8; border-radius: 20px; border-top: 8px solid #FFD200; padding: 24px 36px 28px; box-sizing: border-box; text-align: center; display: flex; flex-direction: column; gap: 16px; box-shadow: 0 30px 80px rgba(0,0,0,0.5); animation: modalin .35s cubic-bezier(.3,1.5,.5,1) both">
+<img src="/img/91d085d8510656528afe845760d6363e.png" alt="" style="display: block; align-self: center; width: 170px; height: 165px; object-fit: contain; filter: drop-shadow(0 10px 10px rgba(30,8,11,.4))">
+<button type="button" onClick="{{ closeModal }}" aria-label="Close" style="position: absolute; right: 14px; top: 14px; width: 44px; height: 44px; border-radius: 50%; border: 2px solid #5A1A20; background: #FFFDF8; color: #5A1A20; font-size: 20px; font-weight: 700; cursor: pointer">✕</button>
+<sc-if value="{{ notSent }}" hint-placeholder-val="{{ true }}"><div style="display: flex; flex-direction: column; gap: 16px">
+<h2 style="font-size: 38px; line-height: 1.12; color: #5A1A20">Don't let your pest problems pop up on you!</h2>
+<p style="font-size: 20px; font-weight: 600; color: #9C2530">Schedule your service today!</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; text-align: left">
+<label style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; color: #22261F">Name<input type="text" style="padding: 13px; border: 1px solid #CFC4B2; border-radius: 8px; font-size: 16px"></label>
+<label style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; color: #22261F">Phone<input type="tel" style="padding: 13px; border: 1px solid #CFC4B2; border-radius: 8px; font-size: 16px"></label>
+</div>
+<button type="button" onClick="{{ bookNow }}" style="background: #FFD200; color: #5A1A20; border: 2px solid #5A1A20; border-radius: 10px; padding: 16px; font-size: 19px; font-weight: 700; cursor: pointer">Book now</button>
+<button type="button" onClick="{{ closeModal }}" style="background: none; border: 0; min-height: 44px; color: #5E5A4F; font-size: 15px; text-decoration: underline; cursor: pointer">No thanks</button>
+</div></sc-if>
+<sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: 14px; padding-bottom: 8px">
+<h2 style="font-size: 36px; line-height: 1.12; color: #5A1A20">Thanks! We'll be in touch.</h2>
+<p style="font-size: 18px; line-height: 1.5; color: #4A473F">Someone from Perdue Exterminators will call you to set up your service.</p>
+<button type="button" onClick="{{ closeModal }}" style="align-self: center; background: #FFD200; color: #5A1A20; border: 2px solid #5A1A20; border-radius: 10px; padding: 14px 28px; font-size: 17px; font-weight: 700; cursor: pointer">Close</button>
+</div></sc-if>
+</div>
+</div>
+</sc-if>
+</div></template>
+<script>class DCLogic{}
+class Component extends DCLogic {
+  light(hex) { const n = parseInt(hex.replace('#',''), 16); return (0.299*((n>>16)&255) + 0.587*((n>>8)&255) + 0.114*(n&255)) > 150; }
+  componentDidMount() {
+    this._t = setInterval(() => { const st = this.state || {}; if (!st.paused) this.setState({ slide: ((st.slide || 0) + 1) % 3 }); }, 6000);
+    this._onScroll = (e) => {
+      const bug = this._bug; if (!bug) return; const root = bug.parentElement;
+      let sc = document.scrollingElement || document.documentElement;
+      if (e && e.target && e.target.nodeType === 1) { if (e.target.contains(root)) sc = e.target; else return; }
+      const y = sc.scrollTop, vh = sc.clientHeight, max = sc.scrollHeight - vh;
+      const rr = root.getBoundingClientRect(), W = rr.width, B = W < 820 ? 72 : 110;
+      const rel = (el) => { const r = el.getBoundingClientRect(); return { x: r.left - rr.left, y: r.top - rr.top, w: r.width, h: r.height }; };
+      const q = (sel) => root.querySelector(sel);
+      const hd = q('header'), call = q('header a[href^="tel"]'), ph = q('#truckphoto'), grid = q('#pestgrid'), br = q('#browse');
+      let x, yy, moving = false, lean = 0, ang = 180, front = false, clip = null;
+      if (W < 820 || !hd || !call || !ph || !grid || !br) { x = W - B - 4; yy = y + vh * (0.16 + 0.58 * (max > 0 ? y / max : 0)); moving = true; }
+      else {
+        const h = rel(hd), c = rel(call), p = rel(ph), g = rel(grid), b = rel(br);
+        const k = Math.max(p.w / 1671, p.h / 941), oy = (941 * k - p.h) * 0.62, ox = (1671 * k - p.w) * 0.5;
+        const tb = { x: p.x + 268 * k - ox - B / 2, y: p.y + 416 * k - oy - B * 0.9 };
+        const K = []; const add = (s, kx, ky, front, clip) => { const prev = K.length ? K[K.length - 1].s : -1; K.push({ s: Math.max(s, prev + 30), x: kx, y: ky, front: !!front, clip: clip == null ? null : clip }); };
+        const sitY = h.y + h.h - B * 0.77, blockers = Array.prototype.map.call(root.querySelectorAll('header img, header nav a, header a[href^="tel"]'), rel).filter((r) => r.y + r.h > sitY + 6);
+        let sitX = W - B - 8; blockers.sort((p1, p2) => (p2.x + p2.w) - (p1.x + p1.w)).forEach((r) => { if (r.x < sitX + B - 16 && r.x + r.w > sitX + 16) sitX = r.x - B - 14; });
+        if (sitX < 8) sitX = W - B - 8;
+        add(0, sitX, sitY); add(50, sitX, sitY);
+        const sT = Math.max(320, tb.y - vh * 0.45);
+        add(sT * 0.35, W * 0.42, sitY + (tb.y - sitY) * 0.3); add(sT * 0.7, W * 0.07, sitY + (tb.y - sitY) * 0.62);
+        add(sT, tb.x, tb.y); add(sT + 240, tb.x, tb.y);
+        const cards = Array.prototype.filter.call(grid.children, (el) => el !== br && el.tagName === 'A'), rows = [];
+        cards.forEach((el) => { const r = rel(el); const row = rows.find((t) => Math.abs(t.y - r.y) < 4); if (row) row.cards.push(r); else { r.cards = [r]; rows.push(r); } });
+        const first = rows.length ? rows[0].y - vh * 0.55 : g.y - vh * 0.55;
+        add((sT + 240 + first) * 0.5, W * 0.72, (tb.y + g.y) * 0.5); add(first - 60, W * 0.3, g.y - B - 40);
+        const FR = [0.22, 0.58, 0.38, 0.5], DEP = [0.4, 0.55, 0.3, 0.48];
+        const BH = B * 106 / 110;
+        rows.forEach((r, i) => {
+          const s0 = r.y - vh * 0.6;
+          if (i === 0 || i === 2) {
+            const card = i === 0 ? r.cards[r.cards.length - 1] : (r.cards[1] || r.cards[0]), cx = card.x + card.w * 0.5 - B / 2, down = r.y + 6, up = r.y - BH * 0.64;
+            add(s0, cx, down, true, r.y); add(s0 + 110, cx, up, true, r.y); add(s0 + 110 + r.h * 0.55, cx, up, true, r.y); add(s0 + 220 + r.h * 0.55, cx, down, true, r.y);
+          } else {
+            const right = (i * 7 + 1) % 3 !== 1, d = DEP[i % 4], hidX = right ? g.x + g.w - B - 12 : g.x + 12, peekX = right ? g.x + g.w - B * d : g.x - B * (1 - d), cy = r.y + r.h * FR[i % 4];
+            add(s0, hidX, cy, true); add(s0 + 150, peekX, cy, true); add(s0 + r.h * 0.45, peekX, cy + 20, true); add(s0 + r.h * 0.45 + 150, hidX, cy + 40, true);
+          }
+        });
+        if (!this._popped && y > b.y + vh * 0.2) { this._popped = true; this.setState({ modal: true }); }
+        add(b.y - vh * 0.62, W - B - 6, b.y - 30);
+        const last = K[K.length - 1];
+        if (y >= last.s) { x = last.x; yy = last.y + (y - last.s) + Math.min(1, (y - last.s) / Math.max(1, max - last.s)) * vh * 0.28; moving = true; }
+        else { let i = 0; while (i < K.length - 2 && K[i + 1].s <= y) i++; const a = K[i], n = K[i + 1], t = Math.min(1, Math.max(0, (y - a.s) / (n.s - a.s))), e2 = t * t * (3 - 2 * t);
+          x = a.x + (n.x - a.x) * e2; yy = a.y + (n.y - a.y) * e2; moving = (a.x !== n.x || a.y !== n.y) && t > 0.02 && t < 0.98; lean = Math.sign(n.x - a.x); front = n.front; clip = (a.clip != null && a.clip === n.clip) ? a.clip : null; ang = Math.atan2(n.y - a.y, n.x - a.x) * 180 / Math.PI + 90; }
+      }
+      bug.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + yy.toFixed(1) + 'px,0)';
+      const img = bug.querySelector('.bug-front'), top = bug.querySelector('.bug-top'), step = Math.sin(y / 24), walk = moving && !front;
+      bug.style.transitionDuration = front ? '.6s' : '.2s';
+      bug.style.zIndex = clip != null ? 3 : 1;
+      bug.style.clipPath = clip != null ? 'inset(-40px -40px ' + Math.max(0, yy + B * 106 / 110 - clip).toFixed(1) + 'px -40px)' : 'inset(-40px -40px -40px -40px)';
+      bug.classList.toggle('walk', walk);
+      if (top) top.style.transform = 'rotate(' + (ang + step * 6).toFixed(1) + 'deg)';
+      if (img) img.style.transform = (moving && front) ? 'rotate(' + (lean * 10) + 'deg)' : 'rotate(0deg)';
+      if (e) { bug.classList.add('step'); clearTimeout(this._stepT); this._stepT = setTimeout(() => bug.classList.remove('step'), 220); }
+    };
+    this._onResize = () => this._onScroll();
+    window.addEventListener('resize', this._onResize);
+    [0, 300, 1200, 3000].forEach((ms) => setTimeout(this._onResize, ms));
+    document.addEventListener('scroll', this._onScroll, true);
+  }
+  componentWillUnmount() { clearInterval(this._t); document.removeEventListener('scroll', this._onScroll, true); window.removeEventListener('resize', this._onResize); }
+  renderVals() {
+    const home = { tag: 'Damages your home', tagBg: '#F6DCCF', tagFg: '#7A2E12' };
+    const health = { tag: 'Health risk', tagBg: '#DCE6F2', tagFg: '#1E3F66' };
+    const nuis = { tag: 'Nuisance', tagBg: '#E5E9DA', tagFg: '#34462A' };
+    const sel = (this.state && this.state.month != null) ? this.state.month : new Date().getMonth();
+    const SHORT = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    const FULL = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+    const SEASON = ['Winter','Winter','Spring','Spring','Spring','Summer','Summer','Summer','Fall','Fall','Fall','Winter'];
+    const SCOL = { Winter: '#2F5D8A', Spring: '#5E8C4A', Summer: '#D9A431', Fall: '#B4502A' };
+    const SHEAD = { Winter: '#D5DFEA', Spring: '#DDE8D3', Summer: '#F3E3B8', Fall: '#F1D2BF' };
+    const TIPS = [
+      'Mice and spiders are sheltering indoors. Check the pantry and attic for droppings.',
+      'Big black ants indoors this early usually mean a nest inside the house.',
+      'Termite swarm season begins. Look for winged bugs or shed wings on windowsills.',
+      'Carpenter bees start drilling. Check decks, eaves and fascia for round holes.',
+      'Ticks are out. Keep grass short and check kids and pets after time outside.',
+      'Tip out standing water every week to stop mosquitoes breeding.',
+      'Peak travel season. Check hotel beds and luggage for bed bugs.',
+      'Bats are most active in attics. Listen for scratching and squeaking at dusk.',
+      'Seal gaps around doors and pipes before mice look for winter shelter.',
+      'Spiders and mice move indoors as the nights cool.',
+      'Stack firewood away from the house and check the garage for rodents.',
+      'Scratching in the walls or attic at night? Mice have settled in.'
+    ];
+    const CAL = [
+      ['Termites', '85b00569dbada4aa8b9a2554a6d03913', [0,1,2,2,2,1,1,1,1,0,0,0]],
+      ['Carpenter ants', '85e1f7db23e5fd463aaef770c239ffc9', [0,1,1,2,2,2,2,1,1,0,0,0]],
+      ['Carpenter bees', 'e75e23685ce5a10a2c030618ca06c6d5', [0,0,1,2,2,1,1,1,0,0,0,0]],
+      ['Roaches', 'b4ca0ee5c555acc2e2260cdab3cba961', [1,1,1,1,2,2,2,2,1,1,1,1]],
+      ['Spiders', 'aada7c2b8061545a28bb8fb1b3a5fb8e', [1,0,0,1,1,1,1,2,2,2,1,1]],
+      ['Bed bugs', 'a18102c1e7828a48d4cc032f358437f0', [1,1,1,1,1,2,2,2,1,1,1,1]],
+      ['Ticks', '56345a452056479c25a279664555361a', [0,0,1,2,2,2,2,1,1,1,0,0]],
+      ['Bats', '667b39ead6a0148d0c20a3e263b5b162', [0,0,0,1,1,2,2,2,1,1,0,0]],
+      ['Mice', '902b4c5075b1826ca4e40a5d283ec3d5', [2,2,1,1,0,0,0,1,1,2,2,2]],
+      ['Mosquitoes', '02ac23390c15ebf75e0ab99bcbdedeb6', [0,0,0,1,2,2,2,2,2,1,0,0]],
+      ['General pest control', '', [1,1,2,2,1,1,1,1,1,1,1,1]]
+    ];
+    const LV = ['#EDE4D8', '#CF9499', '#7A1F2A']; const LN = ['Quiet', 'Active', 'Peak'];
+    const months = SHORT.map((m, i) => ({ short: m, on: i === sel, bg: i === sel ? '#5A1A20' : '#FFFDF8', fg: i === sel ? '#FFFDF8' : '#5A1A20', headBg: i === sel ? '#FFD200' : SHEAD[SEASON[i]], pick: () => this.setState({ month: i }) }));
+    const rows = CAL.map((r) => ({ name: r[0], hasImg: !!r[1], img: r[1] ? '/img/' + r[1] + '.jpg' : '', cells: r[2].map((v, i) => ({ bg: LV[v], label: r[0] + ', ' + SHORT[i] + ': ' + LN[v], ring: i === sel ? '0 0 0 3px #FFD200' : 'none' })) }));
+    const peak = rows.filter((r, i) => CAL[i][2][sel] === 2);
+    const quiet = CAL.filter((r) => r[2][sel] === 0).map((r) => r[0].toLowerCase());
+    const sl = ((this.state && this.state.slide) || 0) % 3;
+    const goTo = (i) => () => this.setState({ slide: (i + 3) % 3, paused: true });
+    const NAMES = ['Welcome', 'Reviews', 'Meet the family'];
+    const dots = NAMES.map((n, i) => ({ go: goTo(i), label: 'Show slide ' + (i + 1) + ': ' + n, w: i === sl ? '34px' : '12px', bg: i === sl ? '#FFD200' : 'rgba(247,242,232,0.5)' }));
+    return {
+      modal: !!(this.state && this.state.modal), sent: !!(this.state && this.state.sent), notSent: !(this.state && this.state.sent),
+      openModal: () => { this._popped = true; this.setState({ modal: true, sent: false, paused: true }); }, closeModal: () => this.setState({ modal: false }), bookNow: () => this.setState({ sent: true }),
+      setBug: this._setBug || (this._setBug = (el) => { this._bug = el; }),
+      s0: sl === 0, s1: sl === 1, s2: sl === 2, formDisplay: sl === 1 ? 'none' : 'flex', dots: dots, prev: goTo(sl - 1), next: goTo(sl + 1),
+      accent: this.props.accent ?? '#FFD200',
+      accentText: this.light(this.props.accent ?? '#FFD200') ? '#5A1A20' : '#FFFFFF',
+      pests: [
+        { href: '/termites', name: 'Termites', img: '/img/85b00569dbada4aa8b9a2554a6d03913.jpg', alt: 'Termite worker and winged swarmer', sign: 'A colony quietly eats floor joists and framing from the inside. Repairs are costly and usually not covered by homeowners insurance.', ...home },
+        { href: '/carpenter-bees-and-ants', name: 'Carpenter ants', img: '/img/85e1f7db23e5fd463aaef770c239ffc9.jpg', alt: 'Black carpenter ant', sign: 'Nests hollow out damp wood in walls, sills and decks, and the tunnels grow larger every year.', ...home },
+        { href: '/carpenter-bees-and-ants', name: 'Carpenter bees', img: '/img/e75e23685ce5a10a2c030618ca06c6d5.jpg', alt: 'Carpenter bee', sign: 'Tunnels get longer each spring, letting in water and rot. Woodpeckers then tear the wood open to reach the larvae.', ...home },
+        { href: '/mosquitoes-and-ticks', name: 'Ticks', img: '/img/56345a452056479c25a279664555361a.jpg', alt: 'Lone star tick', sign: 'Bites from Virginia ticks can spread Lyme disease and ehrlichiosis, and can trigger a lasting red-meat allergy.', ...health },
+        { href: '/bed-bugs', name: 'Bed bugs', img: '/img/a18102c1e7828a48d4cc032f358437f0.jpg', alt: 'Bed bug', sign: 'They multiply fast and spread room to room. The longer you wait, the harder and costlier they are to clear.', ...health },
+        { href: '/cockroaches', name: 'German cockroaches', img: '/img/b4ca0ee5c555acc2e2260cdab3cba961.jpg', alt: 'German cockroach', sign: 'They breed quickly in kitchens and bathrooms, contaminate food and counters, and their droppings can trigger allergies and asthma.', ...health },
+        { href: '/mice-and-rats', name: 'Mice & rats', img: '/img/902b4c5075b1826ca4e40a5d283ec3d5.jpg', alt: 'House mouse', sign: 'Chewed wiring becomes a fire hazard, and droppings contaminate food and can carry disease.', ...health },
+        { href: '/bats', name: 'Bats', img: '/img/667b39ead6a0148d0c20a3e263b5b162.jpg', alt: 'Brown bat with wings spread', sign: 'Droppings pile up in attics, stain ceilings and can carry a lung disease, and bats can carry rabies. They must be sealed out humanely, never trapped inside.', ...health },
+        { href: '/mosquitoes-and-ticks', name: 'Mosquitoes', img: '/img/02ac23390c15ebf75e0ab99bcbdedeb6.jpg', alt: 'Mosquito', sign: 'Bites can spread West Nile virus to people and heartworm to dogs. One forgotten bucket of standing water can breed hundreds.', ...health },
+        { href: '/stink-bugs', name: 'Stink bugs', img: '/img/3bc66cd95b5e66cdca053ec1a90779a4.jpg', alt: 'Brown marmorated stink bug', sign: 'Hundreds can settle into walls and attics for winter, then crawl out on every warm day and smell when crushed.', ...nuis },
+        { href: '/general-pest-control', name: 'Spider crickets', img: '/img/108685bffe5196d919e21060b1e9fec8.jpg', alt: 'Spider cricket, also called a camel cricket', sign: 'Harmless to people, but they gather by the dozens in damp basements and crawl spaces, chew fabric and cardboard, and jump at you when startled.', ...nuis },
+        { href: '/stink-bugs', name: 'Spotted lanternflies', img: '/img/c4d2c83b6ec45787bf171e91f232b2be.jpg', alt: 'Spotted lanternfly', sign: 'Heavy feeding weakens trees and vines, and their sticky honeydew coats decks and cars and grows black mold.', ...nuis }
+      ],
+      months: months, rows: rows, peak: peak, tip: TIPS[sel], monthName: FULL[sel],
+      seasonName: SEASON[sel], seasonColor: SCOL[SEASON[sel]], quietText: quiet.length ? quiet.join(', ') : 'nothing, everything is active'
+    };
+  }
+}
+window.DCComponent=Component;</script>
+<script src="/dc-lite.js"></script>
+</body>
+</html>
