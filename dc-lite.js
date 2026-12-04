@@ -13,7 +13,7 @@
   function build(node, scope, out) {
     if (node.nodeType === 3) { out.push({ t: interp(node.nodeValue, scope) }); return; }
     if (node.nodeType !== 1) return;
-    var tag = node.tagName.toLowerCase(), i;
+    var svg = node.namespaceURI === 'http://www.w3.org/2000/svg', tag = svg ? node.localName : node.tagName.toLowerCase(), i;
     if (tag === 'sc-for') {
       var list = get(WHOLE.exec(node.getAttribute('list'))[1], scope) || [], as = node.getAttribute('as');
       list.forEach(function (item) { var s = Object.create(scope); s[as] = item; for (var j = 0; j < node.childNodes.length; j++) build(node.childNodes[j], s, out); });
@@ -54,7 +54,7 @@
       var v = vs[i], old = kids[i];
       if (!old) { parent.appendChild(create(v)); continue; }
       if (v.t != null) { if (old.nodeType === 3) { if (old.nodeValue !== v.t) old.nodeValue = v.t; } else parent.replaceChild(create(v), old); continue; }
-      if (old.nodeType !== 1 || old.tagName.toLowerCase() !== v.tag || !old.__a || old.__a.id !== v.a.id || old.__a['class'] !== v.a['class']) { parent.replaceChild(create(v), old); continue; }
+      if (old.nodeType !== 1 || old.localName !== v.tag || !old.__a || old.__a.id !== v.a.id || old.__a['class'] !== v.a['class']) { parent.replaceChild(create(v), old); continue; }
       sync(old, v); patch(old, v.c);
     }
     for (i = kids.length - 1; i >= vs.length; i--) parent.removeChild(kids[i]);
